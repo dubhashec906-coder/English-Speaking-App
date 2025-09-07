@@ -1,0 +1,7 @@
+{
+  "name": "Copy of CHETSS: Marathi-English Coach",
+  "description": "An interactive AI-powered chat application to help Marathi speakers learn English through guided conversation, starting from simple sentences to complex dialogues.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

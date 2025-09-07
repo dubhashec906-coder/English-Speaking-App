@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CHETSS: Marathi-English Coach</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom scrollbar for Webkit browsers */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1e293b; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+        /* Custom glow effect */
+        .text-glow { text-shadow: 0 0 8px var(--glow-color), 0 0 20px var(--glow-color); }
+        .glow-effect { filter: drop-shadow(0 0 5px theme(colors.teal.400)); }
+        
+        /* Perspective and 3D transform styles for flashcards */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-preserve-3d { transform-style: preserve-3d; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .backface-hidden { backface-visibility: hidden; }
+
+        /* Smooth font rendering */
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* --- THEME DEFINITIONS --- */
+        :root {
+            --bg-primary: #0f172a; /* slate-900 */
+            --bg-secondary: #1e293b; /* slate-800 */
+            --bg-tertiary: #334155; /* slate-700 */
+            --border-primary: #475569; /* slate-600 */
+            --text-primary: #f8fafc; /* white/slate-50 */
+            --text-secondary: #94a3b8; /* slate-400 */
+            --accent-primary: #2dd4bf; /* teal-400 */
+            --accent-secondary: #22d3ee; /* cyan-400 */
+        }
+
+        body.light {
+            --bg-primary: #f1f5f9; /* slate-100 */
+            --bg-secondary: #ffffff; /* white */
+            --bg-tertiary: #e2e8f0; /* slate-200 */
+            --border-primary: #cbd5e1; /* slate-300 */
+            --text-primary: #1e293b; /* slate-800 */
+            --text-secondary: #64748b; /* slate-500 */
+            --accent-primary: #0d9488; /* teal-600 */
+            --accent-secondary: #0891b2; /* cyan-600 */
+        }
+        body.light ::-webkit-scrollbar-track { background: #e2e8f0; }
+        body.light ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+        body.light ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+
+        body.neon {
+            --bg-primary: #0d0221;
+            --bg-secondary: #1d1148;
+            --bg-tertiary: #2d1e6f;
+            --border-primary: #4c2882;
+            --text-primary: #f0abfc; /* fuchsia-300 */
+            --text-secondary: #c4b5fd; /* violet-300 */
+            --accent-primary: #38bdf8; /* lightBlue-400 */
+            --accent-secondary: #fb7185; /* rose-400 */
+        }
+        body.neon ::-webkit-scrollbar-track { background: #1d1148; }
+        body.neon ::-webkit-scrollbar-thumb { background: #4c2882; }
+        body.neon ::-webkit-scrollbar-thumb:hover { background: #6d28d9; }
+        body.neon .glow-effect { filter: drop-shadow(0 0 8px var(--accent-primary)); }
+    </style>
+</head>
+<body class="dark"> <!-- Start with dark theme -->
+    <div id="root"></div>
+    <script type="importmap">
+    {
+      "imports": {
+        "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+        "react/": "https://aistudiocdn.com/react@^19.1.1/",
+        "react": "https://aistudiocdn.com/react@^19.1.1",
+        "@google/genai": "https://aistudiocdn.com/@google/genai@^1.17.0"
+      }
+    }
+    </script>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
